@@ -24,6 +24,30 @@
           "value": "公式使用由指数差对应的素数赋值确定的有限图，给出每个指数上界处的平铺集个数。"
         }
       },
+      "review": {
+        "boundary_cases": "n=0 and n=1 give 1 and 3. Covering zero excludes the empty tile. The outer sum is empty when no eligible odd size is available.",
+        "correspondence": {
+          "conclusion": "The cardinality of the tiling subsets equals the stated finite signed sum for each n.",
+          "correspondence": "The definitions in both languages agree with Target.lean. The upstream equality unfolds to wishpool_target_prop at each n.",
+          "definitions": "Count finite subsets of the powers of two, using the existence of a disjoint translated cover of ℤ. The right side uses finite signature, prefix and clique graphs as defined in the frozen manuscript.",
+          "hypotheses": "Every n∈ℕ is allowed. The graph sum uses odd k≥3 bounded by the ambient cardinality n+1 and nonempty signatures of positive-gap labels.",
+          "reviewer": "site-review-_RlG13UU46BF7QtEWajQuvZLP5VburIpvtwcdTCv500",
+          "scope": "The first sentence concerns the complete count at each cutoff for {1,2,4,…,2ⁿ}. The second sentence asks about possible sizes. Footnote 3 discusses a modified set with zero adjoined.",
+          "source_statement": "arXiv:2303.07956v2, §3, Question 9, first sentence, p. 6. The tiling definition is in §1, p. 1. Corresponding earlier text is v1, Question 13, p. 4."
+        },
+        "dependencies": "The frozen target imports Mathlib only. The proof imports the pinned TrureTuring ExactCutoffCount module at 150fa8326d7ceb83d193426db10090878718f520. The Lean axiom check reports propext, Classical.choice and Quot.sound.",
+        "domains": "Cutoffs, exponents, cardinalities and valuations are natural numbers. Tile points and translations are integers. The count and alternating sum are represented in ℤ.",
+        "evidence": {
+          "audit_sha256": "4f2422763b82c94692646ea16cd988edf7a7e585e67f130067645827ef58a01c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e92482c626da14505bb7dac43d02691e3e38621a37106160317fd2523b4ebda"
+        },
+        "nonvacuity": "No hypothesis presupposes tileability or the count. Every ambient set has a singleton tile and the right-hand side can be evaluated using finite graph enumerations.",
+        "preparer": "site-publication-8107f7c8be26f817f8c178cfc6d4a7b98843a9f4",
+        "reviewer": "site-review-_RlG13UU46BF7QtEWajQuvZLP5VburIpvtwcdTCv500",
+        "source_sha256": "723be69c2f0026b5c1d16b68458ff96c99abfc24bdba09fb000b406d1dab57a0",
+        "target_digest": "ea326b42daf9a875d3f4aff12cad0a748729fdb112891d1e5d5b39807a9aa8cd"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "8107f7c8be26f817f8c178cfc6d4a7b98843a9f4",
         "sha256": "723be69c2f0026b5c1d16b68458ff96c99abfc24bdba09fb000b406d1dab57a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea326b42daf9a875d3f4aff12cad0a748729fdb112891d1e5d5b39807a9aa8cd"
     }
   }
