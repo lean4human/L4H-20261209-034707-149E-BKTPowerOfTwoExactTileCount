@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the ambient set is {1}. At n=1 it is {1,2}. The verified counts are 1 and 3.",
+      "clause": "cutoff-and-count",
+      "conclusion": "bktTileCount n is the cardinality of precisely the tileable subsets, cast to ℤ for the signed formula.",
+      "definitions": "bktPowers maps the exponent interval to its integer powers of two. The powerset enumerates each subset of that image once.",
+      "dependencies": "The target uses Finset operations and arithmetic from Mathlib. The counting clause appears in §3 of the cited paper.",
+      "hypotheses": "There is no extra hypothesis. Nonemptiness follows from covering zero.",
+      "nonvacuity": "Every singleton tiles ℤ. The ambient set therefore contains a tile at every cutoff.",
+      "quantifiers": "The outer quantifier ranges over every natural cutoff n. Powers are indexed by all natural i at most n.",
+      "scope_and_credit": "Itai Benjamini, Gady Kozma and Elad Tzalik posed the count in arXiv v1, §3, Question 13, p. 4 (14 March 2023). It is Question 9 in v2, p. 6, and the journal version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set cannot cover zero. This was checked independently in Lean.",
+      "clause": "translational-partition",
+      "conclusion": "bktTiles is equivalent to the paper’s disjoint cover, with success counted once per S.",
+      "definitions": "The unique s determines t=x−s, so this is unique representation under the disjoint union of all translates indexed by T.",
+      "dependencies": "Section 1, p. 1 defines tiling. Lean uses direct membership and subtraction in ℤ.",
+      "hypotheses": "The translation set may be any subset of ℤ. No periodicity is assumed in the target.",
+      "nonvacuity": "A singleton with T=ℤ witnesses an instance.",
+      "quantifiers": "For a finite S, there exists T such that every x in ℤ has a unique s in S with x−s in T.",
+      "scope_and_credit": "The tiling definition uses the authors’ §1 convention. Question 9 sentence two and footnote 3 concern the size restriction and the zero-adjoined ambient set, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty range of odd sizes contributes zero. Equal words have common-prefix length equal to word length.",
+      "clause": "accepted-signatures",
+      "conclusion": "The filter accepts precisely the signatures satisfying k times independence number equals graph order.",
+      "definitions": "The coordinates range over prime divisors of k. bktPowerDepth uses the factorization of 2^t−1, bktRanks counts strictly smaller depths, and graph adjacency uses the tuple of common-prefix lengths.",
+      "dependencies": "Mathlib supplies factorization, finite products and SimpleGraph.indepNum. Upstream PowerSignatures proves the tiling test used by ExactCutoffCount.",
+      "hypotheses": "Positive gaps are exactly 1 through n. Word lengths are the coordinate depth-set cardinalities.",
+      "nonvacuity": "At k≥3 an actual k-set has a distinct pair and therefore a nonempty signature.",
+      "quantifiers": "For each odd k from 3 through n+1, the inner sum uses each nonempty F drawn from the positive-gap valuation vectors.",
+      "scope_and_credit": "The signature criterion and finite graph formula are the TrureTuring solution recorded by BKT.exact_cutoff_count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 and n=1 the odd-size sum is empty, leaving 1 and 3.",
+      "clause": "signed-clique-formula",
+      "conclusion": "The first terms count all singletons and pairs. Inclusion–exclusion counts k-subsets with signature exactly F. The equality gives the total for all cutoffs.",
+      "definitions": "A k-clique is counted on the exponent vertex set by filtering its k-element subsets. The allowed graph labels unordered distinct pairs by the valuation vector of the absolute gap.",
+      "dependencies": "The pinned Lean proof uses all singleton and pair tiles, excludes larger even sizes and applies the exact signature count for all remaining sizes. BKT.exact_cutoff_count compiles against the frozen proposition.",
+      "hypotheses": "The signed contribution is evaluated in ℤ. The natural exponent F.card−U.card is exact because U⊆F.",
+      "nonvacuity": "The formula depends only on finite graphs and integer arithmetic, so it determines the count independently of the tiling test in the left-hand side.",
+      "quantifiers": "The exact equality holds for every natural n. Its last sum considers every U contained in F.",
+      "scope_and_credit": "The exact formula is credited to TrureTuring. It answers the first sentence of the authors’ Question 9.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e92482c626da14505bb7dac43d02691e3e38621a37106160317fd2523b4ebda",
+  "repository": "lean4human/L4H-20261209-034707-149E-BKTPowerOfTwoExactTileCount",
+  "reviewer_operation": "site-review-_RlG13UU46BF7QtEWajQuvZLP5VburIpvtwcdTCv500",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 defines tiling via a disjoint cover. Section 3, Question 9 opens with the request for the number of subsets of the powers of two through the exponent cutoff that tile ℤ. The target answers the full first sentence for every cutoff with a finite formula. The paper’s global box asymptotic concerns a different ambient family. The size question and the footnote about adjoining zero have their own scope. Version 1 and the journal version confirm the same counting question and authorship. The independently rebuilt upstream proof establishes the stated equality with no additional hypothesis.",
+  "source_digest": "723be69c2f0026b5c1d16b68458ff96c99abfc24bdba09fb000b406d1dab57a0",
+  "target_id": "proposition"
+}
