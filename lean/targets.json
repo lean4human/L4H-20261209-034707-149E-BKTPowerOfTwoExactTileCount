@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-034707-149E-BKTPowerOfTwoExactTileCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T(n)$ be the number of subsets of $A_n=\\{2^i:0\\le i\\le n\\}$ that tile $\\mathbb Z$ by translations. For every $n\\in\\mathbb N$, prove the exact formula below, with the graphs and labels defined in the assumptions.\n\n$$\nT(n)=(n+1)+\\binom{n+1}{2}+\n\\sum_{\\substack{3\\le k\\le n+1\\\\ k\\ {\\rm odd}}}\n\\ \\sum_{\\substack{\\varnothing\\ne F\\subseteq L_{k,n}\\\\\nk\\,\\alpha(G_{k,F})=|V(G_{k,F})|}}\n\\ \\sum_{U\\subseteq F}(-1)^{|F|-|U|}c_k(H_{k,n,U}).\n$$",
+          "title": "Benjamini–Kozma–Tzalik Question 9 on counting tiles among powers of two",
+          "value": "The formula computes the number at each exponent cutoff using finite graphs determined by prime valuations of exponent gaps."
+        },
+        "zh": {
+          "statement": "设 $T(n)$ 为 $A_n=\\{2^i:0\\le i\\le n\\}$ 中可通过平移平铺 $\\mathbb Z$ 的子集个数。证明对每个 $n\\in\\mathbb N$ 都成立的下列精确计数公式。式中的图与标签在假设中定义。\n\n$$\nT(n)=(n+1)+\\binom{n+1}{2}+\n\\sum_{\\substack{3\\le k\\le n+1\\\\ k\\ {\\rm odd}}}\n\\ \\sum_{\\substack{\\varnothing\\ne F\\subseteq L_{k,n}\\\\\nk\\,\\alpha(G_{k,F})=|V(G_{k,F})|}}\n\\ \\sum_{U\\subseteq F}(-1)^{|F|-|U|}c_k(H_{k,n,U}).\n$$",
+          "title": "Benjamini、Kozma 和 Tzalik 问题 9：二的幂集合中的平铺集计数",
+          "value": "公式使用由指数差对应的素数赋值确定的有限图，给出每个指数上界处的平铺集个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Gady Kozma",
+          "Elad Tzalik"
+        ],
+        "locator": "Section 3, Question 9, first sentence (p. 6). Translational tiling is defined in Section 1 (p. 1).",
+        "path": "README.md",
+        "prior_credit": "Benjamini, Kozma and Tzalik asked for the count in Question 9. TrureTuring's BKT.exact_cutoff_count gives the finite graph formula recorded here.",
+        "revision": "8107f7c8be26f817f8c178cfc6d4a7b98843a9f4",
+        "sha256": "723be69c2f0026b5c1d16b68458ff96c99abfc24bdba09fb000b406d1dab57a0"
+      },
+      "state": "preparing",
+      "target_digest": "ea326b42daf9a875d3f4aff12cad0a748729fdb112891d1e5d5b39807a9aa8cd"
+    }
+  }
 }
